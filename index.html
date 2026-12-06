@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&family=Amiri&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080808;
+ color:#e8d6a5;
+ font-family:Poppins,sans-serif;
+ overflow-x:hidden;
+}
+button{cursor:pointer}
+.page{
+ min-height:100vh;
+ max-width:480px;
+ margin:auto;
+ position:relative;
+ overflow:hidden;
+}
+.gold{color:#d5b878}
+.script{font-family:'Great Vibes',cursive}
+.arabic{font-family:Amiri,serif}
+
+/* COVER */
+#cover{
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:
+ radial-gradient(ellipse,#242019 0%,#080808 70%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ transition:1.5s;
+}
+#cover.hide{
+ transform:translateY(-100%);
+}
+.cover-content{position:relative;z-index:2}
+.cover-content .arabic{
+ font-size:110px;
+ color:#d5bd85;
+ text-shadow:0 0 25px #c5a35a55;
+}
+.cover-content h1{
+ font:55px 'Great Vibes';
+ margin:20px 0;
+}
+.cover-content p{
+ font-size:11px;
+ letter-spacing:4px;
+}
+.open{
+ margin-top:45px;
+ padding:14px 35px;
+ border:1px solid #c7a96b;
+ background:linear-gradient(120deg,#8c7545,#e5d4a6,#8c7545);
+ color:#17130b;
+ letter-spacing:2px;
+ font-family:Georgia;
+ font-size:15px;
+}
+.leaf{
+ position:absolute;
+ width:180px;
+ opacity:.5;
+ color:#c6a96c;
+ font-size:100px;
+}
+.leaf.one{top:0;right:-30px;transform:rotate(35deg)}
+.leaf.two{bottom:0;left:-35px;transform:rotate(-35deg)}
+
+/* PARTICLES */
+.particle{
+ position:fixed;
+ top:-20px;
+ width:4px;height:4px;
+ background:#ead6a5;
+ border-radius:50%;
+ box-shadow:0 0 9px #e5ce91;
+ pointer-events:none;
+ z-index:3;
+ animation:fall linear infinite;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) translateX(35px);opacity:0}
+}
+
+/* INVITATION */
+section{
+ min-height:100vh;
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:50px 25px;
+}
+.intro{
+ background:
+ radial-gradient(circle at center,#29231b,#080808 65%);
+}
+.intro h1{
+ font:65px 'Great Vibes';
+ margin:30px 0;
+ color:#e3cc91;
+}
+.intro .arabic{font-size:38px}
+.line{
+ width:100px;
+ height:1px;
+ background:#bda16b;
+ margin:20px;
+}
+.text{
+ font-size:12px;
+ line-height:2;
+ color:#bcb5a5;
+ max-width:350px;
+}
+
+/* WHITE PAGE */
+.white-page{
+ background:linear-gradient(145deg,#eeeae0,#cfc8b9);
+ color:#353027;
+ border-radius:48% 48% 0 0 / 8% 8% 0 0;
+ margin-top:-35px;
+ padding-top:100px;
+}
+.white-page h2{
+ font:43px 'Great Vibes';
+ color:#71613e;
+ margin:20px;
+}
+.white-page .text{color:#625d53}
+.couple{
+ margin:35px 0;
+}
+.couple h3{
+ font:43px 'Great Vibes';
+ color:#75623b;
+ margin:10px;
+}
+.photo{
+ width:145px;
+ height:175px;
+ border-radius:100px 100px 8px 8px;
+ object-fit:cover;
+ border:3px solid #b49a64;
+ padding:4px;
+}
+.and{
+ font:35px 'Cormorant Garamond';
+ margin:20px;
+ color:#9b8354;
+}
+
+/* COUNTDOWN */
+.countdown{
+ display:flex;
+ gap:10px;
+ margin:25px 0;
+}
+.time{
+ border:1px solid #bba16c;
+ padding:13px 10px;
+ min-width:65px;
+}
+.time b{
+ display:block;
+ font:27px 'Cormorant Garamond';
+}
+.time small{font-size:8px}
+
+/* EVENTS */
+.event{
+ width:100%;
+ border:1px solid #b39b6c;
+ padding:25px 15px;
+ margin:15px 0;
+}
+.event h3{
+ font:30px 'Cormorant Garamond';
+ color:#806d46;
+ margin:12px;
+}
+.event p{font-size:12px;line-height:2}
+
+/* MAP */
+.map{
+ width:100%;
+ height:260px;
+ border:1px solid #b39b6c;
+ margin-top:20px;
+ filter:grayscale(1) sepia(.3);
+}
+
+/* GALLERY */
+.gallery{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.gallery img{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ border:1px solid #b49a64;
+}
+
+/* GIFT */
+.qr{
+ width:200px;
+ height:200px;
+ background:white;
+ padding:10px;
+ object-fit:contain;
+ margin:20px;
+}
+.gift{
+ border:1px solid #b49a64;
+ padding:25px;
+ width:100%;
+}
+
+/* BUTTON */
+.btn{
+ padding:12px 25px;
+ border:1px solid #a88d57;
+ background:transparent;
+ color:inherit;
+ margin-top:20px;
+ letter-spacing:2px;
+}
+
+/* ANIMATION */
+.reveal{
+ opacity:0;
+ transform:translateY(35px);
+ transition:1.2s;
+}
+.reveal.active{
+ opacity:1;
+ transform:translateY(0);
+}
+footer{
+ padding:65px 20px;
+ text-align:center;
+ background:#080808;
+}
+footer h2{
+ font:50px 'Great Vibes';
+ margin:20px;
+}
+.music{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ z-index:8;
+ border:1px solid #d4b779;
+ color:#e8d6a5;
+ background:#111;
+ width:45px;height:45px;
+ border-radius:50%;
+ display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<div id="cover">
+ <div class="leaf one">❧</div>
+ <div class="leaf two">❧</div>
+ <div class="cover-content">
+  <p>THE WEDDING OF</p>
+  <div class="arabic">ع</div>
+  <h1>Nama & Nama</h1>
+  <p>UNDANGAN PERNIKAHAN</p>
+  <button class="open" onclick="openInvitation()">
+   Open Invitation
+  </button>
+  <p style="margin-top:25px">⌃</p>
+ </div>
+</div>
+
+<div class="page">
+
+<!-- HALAMAN PEMBUKA -->
+<section class="intro">
+ <p class="arabic reveal">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+ <div class="line"></div>
+ <p class="text reveal">
+  Dengan memohon rahmat dan ridha Allah SWT,
+  kami mengundang Anda untuk hadir dalam
+  acara pernikahan kami.
+ </p>
+ <h1 class="reveal">Nama & Nama</h1>
+ <p class="gold reveal">WEDDING INVITATION</p>
+ <p class="reveal" style="margin-top:30px">
+  SABTU, 00 JANUARI 2027
+ </p>
+</section>
+
+<!-- MEMPELAI -->
+<section class="white-page">
+ <p class="text reveal">ASSALAMU'ALAIKUM WARAHMATULLAHI WABARAKATUH</p>
+ <h2 class="reveal">The Bride & Groom</h2>
+
+ <div class="couple reveal">
+  <img class="photo" src="pria.jpg">
+  <h3>Nama Mempelai Pria</h3>
+  <p class="text">Putra dari Bapak ... dan Ibu ...</p>
+ </div>
+
+ <div class="and reveal">&</div>
+
+ <div class="couple reveal">
+  <img class="photo" src="wanita.jpg">
+  <h3>Nama Mempelai Wanita</h3>
+  <p class="text">Putri dari Bapak ... dan Ibu ...</p>
+ </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="intro">
+ <p class="gold reveal">SAVE THE DATE</p>
+ <h1 class="reveal">Our Special Day</h1>
+ <div class="countdown reveal">
+  <div class="time"><b id="d">00</b><small>HARI</small></div>
+  <div class="time"><b id="h">00</b><small>JAM</small></div>
+  <div class="time"><b id="m">00</b><small>MENIT</small></div>
+  <div class="time"><b id="s">00</b><small>DETIK</small></div>
+ </div>
+</section>
+
+<!-- ACARA -->
+<section class="white-page">
+ <h2 class="reveal">Wedding Event</h2>
+
+ <div class="event reveal">
+  <p class="gold">AKAD NIKAH</p>
+  <h3>Sabtu, 00 Januari 2027</h3>
+  <p>08.00 WIB - Selesai</p>
+  <p>Nama Gedung / Tempat Acara</p>
+  <p>Alamat lengkap acara</p>
+ </div>
+
+ <div class="event reveal">
+  <p class="gold">RESEPSI</p>
+  <h3>Sabtu, 00 Januari 2027</h3>
+  <p>11.00 WIB - Selesai</p>
+  <p>Nama Gedung / Tempat Acara</p>
+  <p>Alamat lengkap acara</p>
+ </div>
+</section>
+
+<!-- GALERI -->
+<section class="intro">
+ <p class="gold reveal">OUR MOMENTS</p>
+ <h1 class="reveal">Gallery</h1>
+ <div class="gallery reveal">
+  <img src="foto1.jpg">
+  <img src="foto2.jpg">
+  <img src="foto3.jpg">
+  <img src="foto4.jpg">
+ </div>
+</section>
+
+<!-- LOKASI -->
+<section class="white-page">
+ <h2 class="reveal">Location</h2>
+ <p class="text reveal">Kami menantikan kehadiran Anda.</p>
+ <iframe class="map reveal"
+ src="https://www.google.com/maps?q=Bandung&output=embed">
+ </iframe>
+ <button class="btn" onclick="window.open('https://maps.google.com/?q=Bandung')">
+  PETUNJUK LOKASI
+ </button>
+</section>
+
+<!-- HADIAH -->
+<section class="intro">
+ <p class="gold reveal">WEDDING GIFT</p>
+ <h1 class="reveal">Send Your Gift</h1>
+ <p class="text reveal">
+  Doa restu Anda merupakan hadiah terindah
+  bagi kami. Namun jika ingin memberikan
+  tanda kasih, Anda dapat menggunakan QRIS.
+ </p>
+
+ <div class="gift reveal">
+  <p>DANA</p>
+  <h2 style="font:30px 'Cormorant Garamond'">Nama Penerima</h2>
+  <p>08xxxxxxxxxx</p>
+  <button class="btn" onclick="salin()">SALIN NOMOR</button>
+ </div>
+
+ <img class="qr reveal" src="qris.png" alt="QRIS DANA">
+ <p class="gold">SCAN QRIS</p>
+</section>
+
+<!-- PENUTUP -->
+<footer>
+ <p class="gold">THANK YOU</p>
+ <h2>Nama & Nama</h2>
+ <p class="text">
+  Merupakan kebahagiaan bagi kami apabila
+  Anda berkenan hadir dan memberikan doa restu.
+ </p>
+ <div class="line" style="margin:25px auto"></div>
+ <p class="arabic" style="font-size:30px">
+  جَزَاكُمُ اللَّهُ خَيْرًا
+ </p>
+</footer>
+
+</div>
+
+<audio id="musik" src="musik.mp3" loop></audio>
+<button class="music" id="music" onclick="toggleMusic()">♫</button>
+
+<script>
+
+// BUKA UNDANGAN
+function openInvitation(){
+ document.getElementById("cover").classList.add("hide");
+ document.getElementById("musik").play().catch(()=>{});
+ document.getElementById("music").style.display="block";
+}
+
+// MUSIK
+function toggleMusic(){
+ const audio=document.getElementById("musik");
+ if(audio.paused){
+  audio.play();
+  document.getElementById("music").innerHTML="♫";
+ }else{
+  audio.pause();
+  document.getElementById("music").innerHTML="Ⅱ";
+ }
+}
+
+// COUNTDOWN
+const weddingDate=new Date("2027-01-25T08:00:00+07:00");
+
+function countdown(){
+ let diff=weddingDate-new Date();
+ if(diff<0)diff=0;
+
+ document.getElementById("d").innerText=Math.floor(diff/86400000);
+ document.getElementById("h").innerText=Math.floor(diff/3600000)%24;
+ document.getElementById("m").innerText=Math.floor(diff/60000)%60;
+ document.getElementById("s").innerText=Math.floor(diff/1000)%60;
+}
+setInterval(countdown,1000);
+countdown();
+
+// ANIMASI SCROLL
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("active");
+  }
+ });
+},{threshold:.15});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+ observer.observe(el);
+});
+
+// PARTIKEL
+function createParticles(){
+ for(let i=0;i<35;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(5+Math.random()*8)+"s";
+  p.style.animationDelay=Math.random()*8+"s";
+  document.body.appendChild(p);
+ }
+}
+createParticles();
+
+// SALIN NOMOR
+function salin(){
+ navigator.clipboard.writeText("08xxxxxxxxxx");
+ alert("Nomor DANA berhasil disalin");
+}
+
+</script>
+</body>
+</html>
