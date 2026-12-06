@@ -410,6 +410,60 @@ footer h2{
  <p class="gold">SCAN QRIS</p>
 </section>
 
+ 
+<!-- KONFIRMASI KEHADIRAN -->
+<section class="white-page" id="rsvp">
+  <p class="gold reveal">KINDLY RSVP</p>
+  <h2 class="reveal">Konfirmasi Kehadiran</h2>
+
+  <p class="text reveal">
+    Merupakan suatu kehormatan bagi kami
+    apabila Anda berkenan hadir.
+    Mohon konfirmasikan kehadiran Anda.
+  </p>
+
+  <form id="rsvpForm" class="reveal">
+
+    <input
+      type="text"
+      id="namaTamu"
+      placeholder="Nama lengkap"
+      required
+    >
+
+    <select id="statusHadir" required>
+      <option value="">Pilih konfirmasi kehadiran</option>
+      <option value="InsyaAllah, saya akan hadir">
+        Ya, saya akan hadir
+      </option>
+      <option value="Mohon maaf, saya tidak dapat hadir">
+        Maaf, tidak bisa hadir
+      </option>
+    </select>
+
+    <input
+      type="number"
+      id="jumlahTamu"
+      placeholder="Jumlah tamu"
+      min="1"
+      max="10"
+      value="1"
+      required
+    >
+
+    <textarea
+      id="ucapan"
+      placeholder="Tuliskan ucapan dan doa untuk kedua mempelai..."
+    ></textarea>
+
+    <button type="submit" class="btn">
+      KIRIM KONFIRMASI VIA WHATSAPP
+    </button>
+
+  </form>
+</section>
+ 
+
 <!-- PENUTUP -->
 <footer>
  <p class="gold">THANK YOU</p>
@@ -496,6 +550,44 @@ function salin(){
  navigator.clipboard.writeText("08xxxxxxxxxx");
  alert("Nomor DANA berhasil disalin");
 }
+
+ 
+// KONFIRMASI WHATSAPP PENGANTIN
+document.getElementById("rsvpForm").addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  // GANTI DENGAN NOMOR WHATSAPP PENGANTIN
+  const nomorPengantin = "62895324816708";
+
+  const nama = document.getElementById("namaTamu").value;
+  const status = document.getElementById("statusHadir").value;
+  const jumlah = document.getElementById("jumlahTamu").value;
+  const ucapan = document.getElementById("ucapan").value;
+
+  const pesan =
+`Assalamu'alaikum Wr. Wb.
+
+Konfirmasi Kehadiran Undangan Pernikahan
+
+Nama: ${nama}
+Konfirmasi: ${status}
+Jumlah Tamu: ${jumlah} orang
+
+Ucapan dan Doa:
+${ucapan}
+
+Terima kasih.
+Wassalamu'alaikum Wr. Wb.`;
+
+  const link =
+  "https://wa.me/" + nomorPengantin +
+  "?text=" + encodeURIComponent(pesan);
+
+  window.open(link, "_blank");
+
+});
+ 
 
 </script>
 </body>
